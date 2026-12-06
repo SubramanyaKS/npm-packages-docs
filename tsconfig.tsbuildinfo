@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/main.tsx","./src/components/copybutton.tsx","./src/components/packagecard.tsx","./src/components/packagemodal.tsx","./src/components/playgrounds.tsx","./src/data/packages.ts","./src/hooks/usenpmstats.ts","./src/utils/types.ts"],"version":"5.9.3"}
