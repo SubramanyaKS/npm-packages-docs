@@ -47,6 +47,48 @@ npx @subramanyaks/env-drift --ci`,
     hasPlayground: true,
   },
   {
+    id: "dead-assets",
+    npmName: "@subramanyaks/dead-assets",
+    displayName: "@subramanyaks/dead-assets",
+    category: "CLI",
+    featured: true,
+    tagline: "Zero-dep CLI & library to find unused images, SVGs, fonts & duplicate assets.",
+    description:
+      "Scans frontend repos for unreferenced static assets, reports wasted KB/MB sorted largest-first, protects dynamic template paths (like /icons/${name}.svg) from accidental deletion, and optionally finds SHA-256 duplicate files.",
+    fallbackVersion: "1.0.0",
+    installCmd: "npx @subramanyaks/dead-assets",
+    githubUrl: "https://github.com/SubramanyaKS/dead-assets",
+    npmUrl: "https://www.npmjs.com/package/@subramanyaks/dead-assets",
+    tags: ["CLI", "Frontend", "CI/CD", "Zero-Dep"],
+    highlights: [
+      "Zero runtime dependencies — instant npx runs with clean supply-chain security",
+      "Lists unused images, SVGs, fonts & media sorted largest-first with wasted KB/MB",
+      "Dynamic-path protection spares template references like /icons/${name}.svg",
+      "Optional SHA-256 --duplicates detection, safe --delete --dry-run & --format github",
+    ],
+    codeExample: `# Audit current project
+npx @subramanyaks/dead-assets
+
+# Preview cleanup without deleting anything
+npx @subramanyaks/dead-assets --delete --dry-run
+
+# Also detect byte-identical duplicate images
+npx @subramanyaks/dead-assets --duplicates
+
+# Fail CI if unused assets exceed 100 KB
+npx @subramanyaks/dead-assets --ci --max-kb 100 --format github`,
+    optionsTitle: "CLI Flags",
+    options: [
+      { name: "-d, --dir <path>", type: "string", defaultValue: '"."', description: "Project directory to scan" },
+      { name: "--assets <dirs>", type: "string", defaultValue: "entire repo", description: "Comma-separated asset folders" },
+      { name: "--duplicates", type: "boolean", defaultValue: "false", description: "Find identical duplicate assets via SHA-256" },
+      { name: "--delete / --dry-run", type: "boolean", defaultValue: "false", description: "Remove or preview cleanup of unused assets" },
+      { name: "--ci / --max-kb <n>", type: "boolean / number", defaultValue: "false / 0", description: "Fail CI if unused assets exceed budget" },
+      { name: "--format <type>", type: '"text" | "json" | "github"', defaultValue: '"text"', description: "Report output format" },
+    ],
+    hasPlayground: true,
+  },
+  {
     id: "react-use-localstate",
     npmName: "react-use-localstate",
     displayName: "react-use-localstate",

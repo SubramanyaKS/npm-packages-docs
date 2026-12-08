@@ -346,8 +346,77 @@ export function AccordionPlayground() {
   );
 }
 
+type DeadAssetsCmd = "audit" | "duplicates" | "dry-run" | "github";
+
+const DEAD_ASSETS_OUTPUTS: Record<DeadAssetsCmd, { cmd: string; output: string }> = {
+  audit: {
+    cmd: "npx @subramanyaks/dead-assets",
+    output: `dead-assets — scanned 42 source files, 18 assets (4.82 MB)
+
+✖ Unused Assets (3 files — 2.14 MB wasted (44.4%))
+  • public/images/old-hero.png          1.42 MB
+  • src/assets/unused-banner.webp       512.4 KB
+  • public/fonts/legacy-bold.woff2      228.1 KB
+
+⚠ Potentially Dynamic (1 file — skipped by --delete)
+  • public/icons/weather-sunny.svg (4.2 KB — matched "/icons/\${name}.svg" in src/Icon.tsx)`,
+  },
+  duplicates: {
+    cmd: "npx @subramanyaks/dead-assets --duplicates",
+    output: `◈ Duplicate Assets (1 group — 420.0 KB wasted)
+  • 420.0 KB each (sha256:9f4a21c8):
+      ↳ public/images/hero-copy.png
+      ↳ src/assets/hero.png`,
+  },
+  "dry-run": {
+    cmd: "npx @subramanyaks/dead-assets --delete --dry-run",
+    output: `✔ Would delete 3 files (2.14 MB reclaimable)
+  • public/images/old-hero.png (1.42 MB)
+  • src/assets/unused-banner.webp (512.4 KB)
+  • public/fonts/legacy-bold.woff2 (228.1 KB)
+⚠ Skipped 1 potentially dynamic file(s) (pass --force to include).`,
+  },
+  github: {
+    cmd: "npx @subramanyaks/dead-assets --ci --format github",
+    output: `::error file=public/images/old-hero.png::Unused asset (1.42 MB) is not referenced in any source file.
+::warning file=public/icons/weather-sunny.svg::Potentially dynamic asset (4.2 KB) matched "/icons/\${name}.svg" in src/Icon.tsx.`,
+  },
+};
+
+export function DeadAssetsPlayground() {
+  const [tab, setTab] = useState<DeadAssetsCmd>("audit");
+  const current = DEAD_ASSETS_OUTPUTS[tab];
+
+  return (
+    <div className="playground">
+      <div className="playground-header">
+        <span className="playground-badge">Interactive CLI Preview</span>
+        <div className="playground-tabs">
+          {(["audit", "duplicates", "dry-run", "github"] as const).map((key) => (
+            <button
+              key={key}
+              type="button"
+              className={`tab-btn ${tab === key ? "active" : ""}`}
+              onClick={() => setTab(key)}
+            >
+              {key === "audit" ? "default" : `--${key}`}
+            </button>
+          ))}
+        </div>
+      </div>
+      <div className="terminal">
+        <div className="terminal-cmd">
+          <span className="prompt">$</span> {current.cmd}
+        </div>
+        <pre className="terminal-out">{current.output}</pre>
+      </div>
+    </div>
+  );
+}
+
 export function PackagePlayground({ packageId }: { packageId: string }) {
   if (packageId === "env-drift") return <EnvDriftPlayground />;
+  if (packageId === "dead-assets") return <DeadAssetsPlayground />;
   if (packageId === "react-use-localstate") return <LocalStatePlayground />;
   if (packageId === "reactjs-toggleswitch") return <ToggleSwitchPlayground />;
   if (packageId === "reactjs-texttospeech") return <TextToSpeechPlayground />;

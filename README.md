@@ -1,6 +1,6 @@
 # npm Packages & Developer Docs Hub
 
-A lightweight, interactive React + Vite + TypeScript documentation portal showcasing all **8 open-source npm packages** built by [Subramanya KS](https://github.com/SubramanyaKS).
+A lightweight, interactive React + Vite + TypeScript documentation portal showcasing all **9 open-source npm packages** built by [Subramanya KS](https://github.com/SubramanyaKS).
 
 ## Features
 
@@ -20,6 +20,7 @@ A lightweight, interactive React + Vite + TypeScript documentation portal showca
 | Package | Category | Links |
 | :--- | :--- | :--- |
 | **`@subramanyaks/env-drift`** | CLI + Lib | [npm](https://www.npmjs.com/package/@subramanyaks/env-drift) · [GitHub](https://github.com/SubramanyaKS/env-drift) |
+| **`@subramanyaks/dead-assets`** | CLI + Lib | [npm](https://www.npmjs.com/package/@subramanyaks/dead-assets) · [GitHub](https://github.com/SubramanyaKS/dead-assets) |
 | **`react-use-localstate`** | React Hook | [npm](https://www.npmjs.com/package/react-use-localstate) · [GitHub](https://github.com/SubramanyaKS/react-use-localstate) |
 | **`reactjs-toggleswitch`** | React UI | [npm](https://www.npmjs.com/package/reactjs-toggleswitch) · [GitHub](https://github.com/SubramanyaKS/reactjs-toggleswitch) |
 | **`reactjs-texttospeech`** | React Hook | [npm](https://www.npmjs.com/package/reactjs-texttospeech) · [GitHub](https://github.com/SubramanyaKS/reactjs-texttospeech) |
